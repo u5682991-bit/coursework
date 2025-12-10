@@ -1,0 +1,70 @@
+src/graph.py
+
+实现 MarketBasketGraph 完整类，包含：
+
+图的存储结构（邻接表）
+
+添加共购关系：add_cooccurrence, add_transaction
+
+查询邻居商品：get_neighbors
+
+排序算法（选择排序）：_selection_sort_pairs
+
+Top-K 共购查询：get_top_cooccurring_items
+
+推荐函数：recommend
+
+BFS 遍历：bfs_related_items
+
+全局频繁商品对：get_global_top_pairs
+
+打印辅助：__str__
+
+这个文件对应你的 Part 1 + Part 2 核心实现。
+
+src/io_utils.py
+
+只做“数据 → 结构”的工作：
+
+load_transactions_from_csv(csv_path)
+→ 读取 CSV，按 (Member_number, Date) 聚合成交易字典
+
+build_graph_from_transactions(transactions)
+→ 遍历交易，调用 MarketBasketGraph.add_transaction 构建完整图
+
+对应作业里的：
+Implement an algorithm to process the dataset into your chosen structure.
+
+src/analysis.py
+
+封装一些“分析和展示”的函数，方便 main.py 调用：
+
+show_item_recommendations(graph, item, k)
+
+show_bfs_related(graph, item, depth)
+
+show_global_top_pairs(graph, k)
+
+这些函数内部其实就是调用 graph.py 里的方法，再格式化打印结果而已。
+
+tests/test_graph.py
+
+单元测试 MarketBasketGraph 的方法，比如：
+
+添加一笔简单交易，看图结构是否一致
+
+测试 _selection_sort_pairs 排序结果
+
+测试 recommend 在小样本上的输出是否正确
+
+测试 bfs_related_items 层数是否计算正确
+
+tests/test_integration.py
+
+做一个“小型集成测试”：
+
+手工构造一个迷你 CSV（或用几笔虚拟交易）
+
+通过 load_transactions_from_csv + build_graph_from_transactions
+
+然后调用推荐和频繁对挖掘，检查结果是否符合预期
